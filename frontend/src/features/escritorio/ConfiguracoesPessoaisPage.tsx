@@ -4,12 +4,13 @@ import { EditorAvatarPage } from './avatar/EditorAvatarPage'
 import './ConfiguracoesPessoais.css'
 import { EscalaPage } from './EscalaPage'
 
-type Aba = 'personagem' | 'escala' | 'perfil'
+type Aba = 'personagem' | 'escala' | 'perfil' | 'aplicativo'
 
 const ABAS: { id: Aba; rotulo: string }[] = [
   { id: 'personagem', rotulo: '🧑‍🎨 Personagem' },
   { id: 'escala', rotulo: '🗓️ Minha escala' },
   { id: 'perfil', rotulo: '👤 Perfil' },
+  { id: 'aplicativo', rotulo: '💻 Controller' },
 ]
 
 /**
@@ -57,6 +58,15 @@ export function ConfiguracoesPessoaisPage({
       {aba === 'personagem' && <EditorAvatarPage />}
       {aba === 'escala' && <EscalaPage aoEntrarNaReuniao={aoEntrarNaReuniao} />}
       {aba === 'perfil' && <EditarPerfilForm />}
+      {aba === 'aplicativo' && (
+        <section className="configuracoes-pessoais-controller" aria-labelledby="controller-titulo">
+          <h2 id="controller-titulo">Controller para Windows</h2>
+          <p>Programa que liga os seus projetos do GitHub no Docker do seu computador, com um clique. Uso gratuito.</p>
+          <a className="configuracoes-pessoais-baixar" href="/baixar" target="_blank" rel="noopener noreferrer">
+            Baixar o Controller
+          </a>
+        </section>
+      )}
     </div>
   )
 }

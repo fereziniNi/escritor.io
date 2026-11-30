@@ -36,6 +36,13 @@ function renderLoginPage() {
 }
 
 describe('LoginPage', () => {
+  it('mostra, antes mesmo de entrar, o link para baixar o Controller (página pública)', () => {
+    renderLoginPage()
+
+    const link = screen.getByRole('link', { name: /Baixar o Controller para Windows/ })
+    expect(link).toHaveAttribute('href', '/baixar')
+  })
+
   it('pede o código após enviar um e-mail válido', async () => {
     server.use(http.post('/auth/codigo', () => new HttpResponse(null, { status: 202 })))
     const user = userEvent.setup()
