@@ -2,6 +2,7 @@ import { BrowserRouter, Route, Routes } from 'react-router'
 import { ProtectedRoute } from './app/ProtectedRoute'
 import { SessionBootstrap } from './app/SessionBootstrap'
 import { LoginPage } from './features/auth/LoginPage'
+import { BaixarControllerPage } from './features/baixar/BaixarControllerPage'
 import { EscritorioPage } from './features/escritorio/EscritorioPage'
 
 /**
@@ -19,6 +20,8 @@ function App() {
       <SessionBootstrap>
         <Routes>
           <Route path="/login" element={<LoginPage />} />
+          {/* Pública (sem login): download do Controller, programa de Windows. */}
+          <Route path="/baixar" element={<BaixarControllerPage />} />
           <Route
             path="/"
             element={
