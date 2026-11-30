@@ -43,6 +43,18 @@ describe('ConfiguracoesPessoaisPage', () => {
     expect(screen.getByRole('tab', { name: /minha escala/i, selected: false })).toBeInTheDocument()
   })
 
+  it('tem a aba Controller com o botão de baixar o programa (abre a página pública em outra aba)', async () => {
+    const user = userEvent.setup()
+    renderPagina('escala')
+
+    await user.click(screen.getByRole('tab', { name: /controller/i }))
+
+    const botao = await screen.findByRole('link', { name: 'Baixar o Controller' })
+    expect(botao).toHaveAttribute('href', '/baixar')
+    expect(botao).toHaveAttribute('target', '_blank')
+    expect(botao.getAttribute('rel')).toContain('noopener')
+  })
+
   it('troca pra aba Perfil e mostra o formulário de nome/e-mail', async () => {
     const user = userEvent.setup()
     renderPagina('escala')

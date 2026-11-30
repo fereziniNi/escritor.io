@@ -158,6 +158,13 @@ export function LoginPage() {
             </form>
           )}
         </div>
+
+        {/* Visível antes mesmo de entrar: a página de download do Controller é pública. */}
+        <p className="login-rodape">
+          <a className="login-link-baixar" href="/baixar">
+            💻 Baixar o Controller para Windows
+          </a>
+        </p>
       </section>
     </div>
   )

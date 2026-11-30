@@ -276,3 +276,14 @@
     flex: 1 1 auto;
   }
 }
+
+.login-link-baixar {
+  color: var(--cor-primaria-escura);
+  font-weight: 700;
+  font-size: 0.9rem;
+  text-decoration: none;
+}
+
+.login-link-baixar:hover {
+  text-decoration: underline;
+}

@@ -34,3 +34,29 @@
   background: var(--cor-primaria);
   color: #fff;
 }
+
+.configuracoes-pessoais-controller {
+  max-width: 560px;
+  margin: 1.2rem auto;
+  padding: 1.2rem 1.4rem;
+  border-radius: var(--raio-borda);
+  background: var(--cor-superficie);
+  box-shadow: var(--sombra-cartao);
+}
+
+.configuracoes-pessoais-controller h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1.2rem;
+}
+
+.configuracoes-pessoais-baixar {
+  display: inline-block;
+  margin-top: 0.4rem;
+  padding: 0.7rem 1.4rem;
+  border-radius: var(--raio-borda);
+  background: var(--cor-acento);
+  color: var(--cor-texto);
+  font-weight: 800;
+  text-decoration: none;
+  box-shadow: 0 3px 0 var(--cor-acento-escuro);
+}
